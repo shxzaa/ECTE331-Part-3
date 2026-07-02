@@ -1,0 +1,2424 @@
+╔══════════════════════════════════════════════════════╗
+║   Real-Time Robotic Arm Controller Simulation        ║
+╚══════════════════════════════════════════════════════╝
+
+TASK 1 & 2: Basic Multi-Threaded + Synchronisation
+[07:11:52.030] Logger-LOW attempting to log system state (cycle 1)
+[07:11:52.032] MotionPlanner-MED planning movement (cycle 1)
+[07:11:52.032] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:11:52.034] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:52.053] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:52.257] Logger-LOW released motor
+[07:11:52.257] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:52.257] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:52.282] SafetyMonitor-HIGH released motor
+[07:11:52.283] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:52.284] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:52.328] MotionPlanner-MED released motor
+[07:11:52.521] [Baseline (no protocol)] SafetyMonitor total wait = 223 ms | Total elapsed = 599 ms
+
+TASK 3: Priority Inversion Demonstration
+
+--- Priority Inversion ---
+[07:11:52.522] Logger-LOW attempting to log system state (cycle 1)
+[07:11:52.522] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:52.523] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:52.533] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:11:52.533] MotionPlanner-MED planning movement (cycle 1)
+[07:11:52.726] Logger-LOW released motor
+[07:11:52.727] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:52.727] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:52.748] SafetyMonitor-HIGH released motor
+[07:11:52.748] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:52.749] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:52.793] MotionPlanner-MED released motor
+[07:11:52.898] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:11:52.899] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:52.899] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:52.915] MotionPlanner-MED planning movement (cycle 2)
+[07:11:52.925] SafetyMonitor-HIGH released motor
+[07:11:52.946] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:52.947] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:52.981] Logger-LOW attempting to log system state (cycle 2)
+[07:11:52.988] MotionPlanner-MED released motor
+[07:11:52.989] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:52.989] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:53.078] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:11:53.110] MotionPlanner-MED planning movement (cycle 3)
+[07:11:53.190] Logger-LOW released motor
+[07:11:53.191] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:53.191] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:53.217] SafetyMonitor-HIGH released motor
+[07:11:53.218] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:53.218] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:53.264] MotionPlanner-MED released motor
+[07:11:53.372] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:11:53.374] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:53.374] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:53.386] MotionPlanner-MED planning movement (cycle 4)
+[07:11:53.399] SafetyMonitor-HIGH released motor
+[07:11:53.417] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:53.418] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:53.445] Logger-LOW attempting to log system state (cycle 3)
+[07:11:53.459] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:53.460] MotionPlanner-MED released motor
+[07:11:53.461] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:53.555] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:11:53.581] MotionPlanner-MED planning movement (cycle 5)
+[07:11:53.667] Logger-LOW released motor
+[07:11:53.668] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:53.669] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:53.691] SafetyMonitor-HIGH released motor
+[07:11:53.692] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:53.692] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:53.734] MotionPlanner-MED released motor
+[07:11:53.923] Logger-LOW attempting to log system state (cycle 4)
+[07:11:53.923] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:53.924] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:54.128] Logger-LOW released motor
+[07:11:54.382] Logger-LOW attempting to log system state (cycle 5)
+[07:11:54.383] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:54.383] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:54.584] Logger-LOW released motor
+[07:11:54.836] [Priority Inversion] SafetyMonitor total wait = 416 ms | Total elapsed = 2313 ms
+
+TASK 4: Priority Inheritance Protocol
+
+--- Priority Inheritance ---
+[07:11:54.837] Logger-LOW attempting to log system state (cycle 1)
+[07:11:54.837] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:54.838] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:54.847] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:11:54.848] MotionPlanner-MED planning movement (cycle 1)
+[07:11:54.856] Priority inheritance: Logger-LOW priority 2 → 9
+[07:11:55.047] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:55.047] Logger-LOW released motor
+[07:11:55.047] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:55.048] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:55.068] SafetyMonitor-HIGH released motor
+[07:11:55.068] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:55.068] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:55.109] MotionPlanner-MED released motor
+[07:11:55.218] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:11:55.219] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:55.220] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:55.231] MotionPlanner-MED planning movement (cycle 2)
+[07:11:55.240] SafetyMonitor-HIGH released motor
+[07:11:55.265] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:55.266] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:55.303] Logger-LOW attempting to log system state (cycle 2)
+[07:11:55.310] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:55.311] MotionPlanner-MED released motor
+[07:11:55.311] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:55.391] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:11:55.393] Priority inheritance: Logger-LOW priority 2 → 9
+[07:11:55.432] MotionPlanner-MED planning movement (cycle 3)
+[07:11:55.514] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:55.515] Logger-LOW released motor
+[07:11:55.518] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:55.518] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:55.540] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:55.543] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:55.544] SafetyMonitor-HIGH released motor
+[07:11:55.584] MotionPlanner-MED released motor
+[07:11:55.694] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:11:55.694] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:55.695] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:55.710] MotionPlanner-MED planning movement (cycle 4)
+[07:11:55.716] SafetyMonitor-HIGH released motor
+[07:11:55.745] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:55.745] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:55.771] Logger-LOW attempting to log system state (cycle 3)
+[07:11:55.790] MotionPlanner-MED released motor
+[07:11:55.791] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:55.792] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:55.869] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:11:55.871] Priority inheritance: Logger-LOW priority 2 → 9
+[07:11:55.915] MotionPlanner-MED planning movement (cycle 5)
+[07:11:55.998] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:56.000] Logger-LOW released motor
+[07:11:56.002] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:56.002] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:56.036] SafetyMonitor-HIGH released motor
+[07:11:56.038] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:56.038] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:56.081] MotionPlanner-MED released motor
+[07:11:56.254] Logger-LOW attempting to log system state (cycle 4)
+[07:11:56.254] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:56.255] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:56.468] Logger-LOW released motor
+[07:11:56.724] Logger-LOW attempting to log system state (cycle 5)
+[07:11:56.725] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:56.726] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:56.928] Logger-LOW released motor
+[07:11:57.179] [Priority Inheritance] SafetyMonitor total wait = 452 ms | Total elapsed = 2342 ms
+
+TASK 5: Priority Ceiling Protocol 
+
+--- Priority Ceiling ---
+[07:11:57.179] Logger-LOW attempting to log system state (cycle 1)
+[07:11:57.183] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.183] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:57.183] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:57.191] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:11:57.191] MotionPlanner-MED planning movement (cycle 1)
+[07:11:57.387] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:57.387] Logger-LOW released motor
+[07:11:57.387] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.387] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:57.388] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:57.408] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:11:57.408] SafetyMonitor-HIGH released motor
+[07:11:57.409] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.409] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:57.409] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:57.455] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:11:57.455] MotionPlanner-MED released motor
+[07:11:57.563] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:11:57.563] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.563] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:57.564] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:57.579] MotionPlanner-MED planning movement (cycle 2)
+[07:11:57.586] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:11:57.587] SafetyMonitor-HIGH released motor
+[07:11:57.612] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.613] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:57.613] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:57.641] Logger-LOW attempting to log system state (cycle 2)
+[07:11:57.659] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:11:57.662] MotionPlanner-MED released motor
+[07:11:57.662] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.663] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:57.663] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:57.741] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:11:57.783] MotionPlanner-MED planning movement (cycle 3)
+[07:11:57.864] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:57.865] Logger-LOW released motor
+[07:11:57.865] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.865] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:57.865] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:57.889] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:11:57.889] SafetyMonitor-HIGH released motor
+[07:11:57.890] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:57.890] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:57.890] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:57.935] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:11:57.935] MotionPlanner-MED released motor
+[07:11:58.040] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:11:58.041] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.041] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:58.041] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:58.057] MotionPlanner-MED planning movement (cycle 4)
+[07:11:58.062] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:11:58.062] SafetyMonitor-HIGH released motor
+[07:11:58.089] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.091] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:58.094] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:58.118] Logger-LOW attempting to log system state (cycle 3)
+[07:11:58.136] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:11:58.136] MotionPlanner-MED released motor
+[07:11:58.136] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.136] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:58.136] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:58.215] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:11:58.256] MotionPlanner-MED planning movement (cycle 5)
+[07:11:58.342] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:58.342] Logger-LOW released motor
+[07:11:58.343] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.343] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:58.343] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:58.364] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:11:58.364] SafetyMonitor-HIGH released motor
+[07:11:58.365] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.365] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:58.365] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:58.409] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:11:58.409] MotionPlanner-MED released motor
+[07:11:58.597] Logger-LOW attempting to log system state (cycle 4)
+[07:11:58.597] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:58.598] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:58.598] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:58.803] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:58.804] Logger-LOW released motor
+[07:11:59.056] Logger-LOW attempting to log system state (cycle 5)
+[07:11:59.057] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:11:59.057] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:59.058] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:59.259] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:11:59.259] Logger-LOW released motor
+[07:11:59.511] [Priority Ceiling] SafetyMonitor total wait = 448 ms | Total elapsed = 2331 ms
+
+TASK 6: Performance Evaluation (avg over 10 runs)
+[07:11:59.511] Logger-LOW attempting to log system state (cycle 1)
+[07:11:59.511] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:59.512] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:11:59.526] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:11:59.526] MotionPlanner-MED planning movement (cycle 1)
+[07:11:59.712] Logger-LOW released motor
+[07:11:59.712] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:59.712] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:59.733] SafetyMonitor-HIGH released motor
+[07:11:59.734] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:59.734] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:59.779] MotionPlanner-MED released motor
+[07:11:59.884] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:11:59.884] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:11:59.885] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:11:59.901] MotionPlanner-MED planning movement (cycle 2)
+[07:11:59.908] SafetyMonitor-HIGH released motor
+[07:11:59.933] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:11:59.934] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:11:59.963] Logger-LOW attempting to log system state (cycle 2)
+[07:11:59.979] MotionPlanner-MED released motor
+[07:11:59.980] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:11:59.980] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:00.062] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:00.102] MotionPlanner-MED planning movement (cycle 3)
+[07:12:00.184] Logger-LOW released motor
+[07:12:00.184] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:00.184] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:00.209] SafetyMonitor-HIGH released motor
+[07:12:00.209] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:00.209] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:00.252] MotionPlanner-MED released motor
+[07:12:00.361] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:00.362] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:00.362] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:00.375] MotionPlanner-MED planning movement (cycle 4)
+[07:12:00.383] SafetyMonitor-HIGH released motor
+[07:12:00.410] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:00.411] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:00.435] Logger-LOW attempting to log system state (cycle 3)
+[07:12:00.455] MotionPlanner-MED released motor
+[07:12:00.456] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:00.456] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:00.536] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:00.578] MotionPlanner-MED planning movement (cycle 5)
+[07:12:00.661] Logger-LOW released motor
+[07:12:00.661] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:00.661] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:00.685] SafetyMonitor-HIGH released motor
+[07:12:00.685] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:00.686] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:00.726] MotionPlanner-MED released motor
+[07:12:00.915] Logger-LOW attempting to log system state (cycle 4)
+[07:12:00.915] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:00.916] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:01.119] Logger-LOW released motor
+[07:12:01.374] Logger-LOW attempting to log system state (cycle 5)
+[07:12:01.374] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:01.375] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:01.577] Logger-LOW released motor
+[07:12:01.829] Logger-LOW attempting to log system state (cycle 1)
+[07:12:01.829] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:01.830] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:01.841] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:01.841] MotionPlanner-MED planning movement (cycle 1)
+[07:12:02.034] Logger-LOW released motor
+[07:12:02.034] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:02.034] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:02.057] SafetyMonitor-HIGH released motor
+[07:12:02.058] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:02.058] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:02.099] MotionPlanner-MED released motor
+[07:12:02.210] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:02.211] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:02.212] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:02.220] MotionPlanner-MED planning movement (cycle 2)
+[07:12:02.233] SafetyMonitor-HIGH released motor
+[07:12:02.250] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:02.251] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:02.286] Logger-LOW attempting to log system state (cycle 2)
+[07:12:02.292] MotionPlanner-MED released motor
+[07:12:02.293] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:02.293] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:02.389] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:02.416] MotionPlanner-MED planning movement (cycle 3)
+[07:12:02.494] Logger-LOW released motor
+[07:12:02.495] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:02.495] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:02.517] SafetyMonitor-HIGH released motor
+[07:12:02.518] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:02.518] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:02.558] MotionPlanner-MED released motor
+[07:12:02.672] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:02.673] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:02.674] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:02.679] MotionPlanner-MED planning movement (cycle 4)
+[07:12:02.696] SafetyMonitor-HIGH released motor
+[07:12:02.712] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:02.712] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:02.750] Logger-LOW attempting to log system state (cycle 3)
+[07:12:02.758] MotionPlanner-MED released motor
+[07:12:02.758] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:02.759] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:02.847] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:02.880] MotionPlanner-MED planning movement (cycle 5)
+[07:12:02.959] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:02.960] Logger-LOW released motor
+[07:12:02.961] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:02.985] SafetyMonitor-HIGH released motor
+[07:12:02.985] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:02.986] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:03.028] MotionPlanner-MED released motor
+[07:12:03.213] Logger-LOW attempting to log system state (cycle 4)
+[07:12:03.214] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:03.214] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:03.416] Logger-LOW released motor
+[07:12:03.669] Logger-LOW attempting to log system state (cycle 5)
+[07:12:03.669] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:03.670] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:03.874] Logger-LOW released motor
+[07:12:04.129] Logger-LOW attempting to log system state (cycle 1)
+[07:12:04.130] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:04.130] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:04.146] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:04.146] MotionPlanner-MED planning movement (cycle 1)
+[07:12:04.334] Logger-LOW released motor
+[07:12:04.334] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:04.334] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:04.356] SafetyMonitor-HIGH released motor
+[07:12:04.356] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:04.357] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:04.401] MotionPlanner-MED released motor
+[07:12:04.508] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:04.509] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:04.510] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:04.526] MotionPlanner-MED planning movement (cycle 2)
+[07:12:04.534] SafetyMonitor-HIGH released motor
+[07:12:04.560] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:04.560] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:04.585] Logger-LOW attempting to log system state (cycle 2)
+[07:12:04.604] MotionPlanner-MED released motor
+[07:12:04.605] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:04.648] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:04.689] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:04.728] MotionPlanner-MED planning movement (cycle 3)
+[07:12:04.853] Logger-LOW released motor
+[07:12:04.854] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:04.854] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:04.878] SafetyMonitor-HIGH released motor
+[07:12:04.878] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:04.878] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:04.930] MotionPlanner-MED released motor
+[07:12:05.029] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:05.029] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:05.029] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:05.049] SafetyMonitor-HIGH released motor
+[07:12:05.055] MotionPlanner-MED planning movement (cycle 4)
+[07:12:05.094] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:05.094] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:05.112] Logger-LOW attempting to log system state (cycle 3)
+[07:12:05.135] MotionPlanner-MED released motor
+[07:12:05.135] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:05.135] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:05.201] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:05.260] MotionPlanner-MED planning movement (cycle 5)
+[07:12:05.339] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:05.340] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:05.340] Logger-LOW released motor
+[07:12:05.360] SafetyMonitor-HIGH released motor
+[07:12:05.361] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:05.361] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:05.406] MotionPlanner-MED released motor
+[07:12:05.592] Logger-LOW attempting to log system state (cycle 4)
+[07:12:05.592] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:05.593] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:05.793] Logger-LOW released motor
+[07:12:06.044] Logger-LOW attempting to log system state (cycle 5)
+[07:12:06.045] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:06.045] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:06.246] Logger-LOW released motor
+[07:12:06.498] Logger-LOW attempting to log system state (cycle 1)
+[07:12:06.498] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:06.498] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:06.508] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:06.509] MotionPlanner-MED planning movement (cycle 1)
+[07:12:06.703] Logger-LOW released motor
+[07:12:06.703] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:06.704] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:06.728] SafetyMonitor-HIGH released motor
+[07:12:06.728] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:06.728] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:06.769] MotionPlanner-MED released motor
+[07:12:06.879] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:06.879] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:06.879] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:06.891] MotionPlanner-MED planning movement (cycle 2)
+[07:12:06.902] SafetyMonitor-HIGH released motor
+[07:12:06.924] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:06.924] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:06.959] Logger-LOW attempting to log system state (cycle 2)
+[07:12:06.969] MotionPlanner-MED released motor
+[07:12:06.970] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:06.971] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:07.057] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:07.090] MotionPlanner-MED planning movement (cycle 3)
+[07:12:07.174] Logger-LOW released motor
+[07:12:07.174] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:07.174] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:07.194] SafetyMonitor-HIGH released motor
+[07:12:07.195] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:07.195] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:07.238] MotionPlanner-MED released motor
+[07:12:07.346] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:07.346] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:07.346] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:07.361] MotionPlanner-MED planning movement (cycle 4)
+[07:12:07.368] SafetyMonitor-HIGH released motor
+[07:12:07.394] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:07.395] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:07.429] Logger-LOW attempting to log system state (cycle 3)
+[07:12:07.440] MotionPlanner-MED released motor
+[07:12:07.441] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:07.441] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:07.523] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:07.564] MotionPlanner-MED planning movement (cycle 5)
+[07:12:07.646] Logger-LOW released motor
+[07:12:07.646] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:07.647] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:07.672] SafetyMonitor-HIGH released motor
+[07:12:07.673] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:07.674] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:07.717] MotionPlanner-MED released motor
+[07:12:07.899] Logger-LOW attempting to log system state (cycle 4)
+[07:12:07.899] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:07.900] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:08.106] Logger-LOW released motor
+[07:12:08.357] Logger-LOW attempting to log system state (cycle 5)
+[07:12:08.357] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:08.357] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:08.558] Logger-LOW released motor
+[07:12:08.814] Logger-LOW attempting to log system state (cycle 1)
+[07:12:08.814] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:08.814] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:08.828] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:08.829] MotionPlanner-MED planning movement (cycle 1)
+[07:12:09.017] Logger-LOW released motor
+[07:12:09.017] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:09.017] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:09.041] SafetyMonitor-HIGH released motor
+[07:12:09.041] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:09.041] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:09.083] MotionPlanner-MED released motor
+[07:12:09.196] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:09.196] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:09.196] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:09.206] MotionPlanner-MED planning movement (cycle 2)
+[07:12:09.217] SafetyMonitor-HIGH released motor
+[07:12:09.237] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:09.237] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:09.267] Logger-LOW attempting to log system state (cycle 2)
+[07:12:09.278] MotionPlanner-MED released motor
+[07:12:09.278] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:09.278] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:09.403] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:09.404] MotionPlanner-MED planning movement (cycle 3)
+[07:12:09.483] Logger-LOW released motor
+[07:12:09.484] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:09.484] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:09.506] SafetyMonitor-HIGH released motor
+[07:12:09.507] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:09.507] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:09.550] MotionPlanner-MED released motor
+[07:12:09.659] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:09.659] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:09.659] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:09.674] MotionPlanner-MED planning movement (cycle 4)
+[07:12:09.680] SafetyMonitor-HIGH released motor
+[07:12:09.707] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:09.708] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:09.738] Logger-LOW attempting to log system state (cycle 3)
+[07:12:09.748] MotionPlanner-MED released motor
+[07:12:09.749] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:09.749] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:09.834] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:09.872] MotionPlanner-MED planning movement (cycle 5)
+[07:12:09.950] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:09.950] Logger-LOW released motor
+[07:12:09.950] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:09.974] SafetyMonitor-HIGH released motor
+[07:12:09.974] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:09.975] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:10.020] MotionPlanner-MED released motor
+[07:12:10.202] Logger-LOW attempting to log system state (cycle 4)
+[07:12:10.202] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:10.203] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:10.411] Logger-LOW released motor
+[07:12:10.665] Logger-LOW attempting to log system state (cycle 5)
+[07:12:10.665] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:10.665] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:10.869] Logger-LOW released motor
+[07:12:11.124] Logger-LOW attempting to log system state (cycle 1)
+[07:12:11.125] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:11.125] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:11.135] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:11.135] MotionPlanner-MED planning movement (cycle 1)
+[07:12:11.329] Logger-LOW released motor
+[07:12:11.329] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:11.330] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:11.350] SafetyMonitor-HIGH released motor
+[07:12:11.351] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:11.352] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:11.397] MotionPlanner-MED released motor
+[07:12:11.502] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:11.502] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:11.502] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:11.518] MotionPlanner-MED planning movement (cycle 2)
+[07:12:11.526] SafetyMonitor-HIGH released motor
+[07:12:11.549] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:11.549] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:11.582] Logger-LOW attempting to log system state (cycle 2)
+[07:12:11.591] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:11.591] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:11.592] MotionPlanner-MED released motor
+[07:12:11.678] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:11.716] MotionPlanner-MED planning movement (cycle 3)
+[07:12:11.792] Logger-LOW released motor
+[07:12:11.792] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:11.793] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:11.817] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:11.817] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:11.817] SafetyMonitor-HIGH released motor
+[07:12:11.858] MotionPlanner-MED released motor
+[07:12:11.969] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:11.969] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:11.969] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:11.978] MotionPlanner-MED planning movement (cycle 4)
+[07:12:11.993] SafetyMonitor-HIGH released motor
+[07:12:12.013] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:12.013] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:12.046] Logger-LOW attempting to log system state (cycle 3)
+[07:12:12.057] MotionPlanner-MED released motor
+[07:12:12.057] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:12.058] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:12.147] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:12.179] MotionPlanner-MED planning movement (cycle 5)
+[07:12:12.263] Logger-LOW released motor
+[07:12:12.263] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:12.263] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:12.284] SafetyMonitor-HIGH released motor
+[07:12:12.284] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:12.284] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:12.329] MotionPlanner-MED released motor
+[07:12:12.514] Logger-LOW attempting to log system state (cycle 4)
+[07:12:12.515] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:12.515] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:12.716] Logger-LOW released motor
+[07:12:12.967] Logger-LOW attempting to log system state (cycle 5)
+[07:12:12.967] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:12.967] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:13.173] Logger-LOW released motor
+[07:12:13.425] Logger-LOW attempting to log system state (cycle 1)
+[07:12:13.425] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:13.426] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:13.436] MotionPlanner-MED planning movement (cycle 1)
+[07:12:13.436] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:13.628] Logger-LOW released motor
+[07:12:13.628] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:13.628] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:13.651] SafetyMonitor-HIGH released motor
+[07:12:13.651] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:13.651] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:13.696] MotionPlanner-MED released motor
+[07:12:13.806] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:13.807] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:13.807] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:13.817] MotionPlanner-MED planning movement (cycle 2)
+[07:12:13.831] SafetyMonitor-HIGH released motor
+[07:12:13.847] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:13.848] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:13.881] Logger-LOW attempting to log system state (cycle 2)
+[07:12:13.890] MotionPlanner-MED released motor
+[07:12:13.891] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:13.891] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:13.983] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:14.013] MotionPlanner-MED planning movement (cycle 3)
+[07:12:14.093] Logger-LOW released motor
+[07:12:14.093] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:14.093] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:14.119] SafetyMonitor-HIGH released motor
+[07:12:14.119] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:14.119] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:14.163] MotionPlanner-MED released motor
+[07:12:14.274] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:14.274] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:14.274] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:14.288] MotionPlanner-MED planning movement (cycle 4)
+[07:12:14.295] SafetyMonitor-HIGH released motor
+[07:12:14.318] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:14.318] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:14.343] Logger-LOW attempting to log system state (cycle 3)
+[07:12:14.359] MotionPlanner-MED released motor
+[07:12:14.359] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:14.359] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:14.447] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:14.479] MotionPlanner-MED planning movement (cycle 5)
+[07:12:14.559] Logger-LOW released motor
+[07:12:14.560] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:14.560] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:14.581] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:14.581] SafetyMonitor-HIGH released motor
+[07:12:14.581] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:14.624] MotionPlanner-MED released motor
+[07:12:14.814] Logger-LOW attempting to log system state (cycle 4)
+[07:12:14.814] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:14.814] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:15.017] Logger-LOW released motor
+[07:12:15.272] Logger-LOW attempting to log system state (cycle 5)
+[07:12:15.272] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:15.274] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:15.479] Logger-LOW released motor
+[07:12:15.730] Logger-LOW attempting to log system state (cycle 1)
+[07:12:15.730] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:15.730] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:15.741] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:15.741] MotionPlanner-MED planning movement (cycle 1)
+[07:12:15.933] Logger-LOW released motor
+[07:12:15.933] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:15.933] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:15.958] SafetyMonitor-HIGH released motor
+[07:12:15.959] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:15.959] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:16.003] MotionPlanner-MED released motor
+[07:12:16.109] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:16.109] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:16.109] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:16.126] MotionPlanner-MED planning movement (cycle 2)
+[07:12:16.130] SafetyMonitor-HIGH released motor
+[07:12:16.158] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:16.159] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:16.184] Logger-LOW attempting to log system state (cycle 2)
+[07:12:16.204] MotionPlanner-MED released motor
+[07:12:16.205] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:16.205] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:16.281] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:16.328] MotionPlanner-MED planning movement (cycle 3)
+[07:12:16.408] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:16.409] Logger-LOW released motor
+[07:12:16.409] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:16.430] SafetyMonitor-HIGH released motor
+[07:12:16.430] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:16.430] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:16.474] MotionPlanner-MED released motor
+[07:12:16.580] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:16.580] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:16.581] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:16.599] MotionPlanner-MED planning movement (cycle 4)
+[07:12:16.606] SafetyMonitor-HIGH released motor
+[07:12:16.630] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:16.630] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:16.662] Logger-LOW attempting to log system state (cycle 3)
+[07:12:16.674] MotionPlanner-MED released motor
+[07:12:16.674] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:16.675] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:16.761] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:16.798] MotionPlanner-MED planning movement (cycle 5)
+[07:12:16.876] Logger-LOW released motor
+[07:12:16.876] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:16.876] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:16.897] SafetyMonitor-HIGH released motor
+[07:12:16.897] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:16.897] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:16.940] MotionPlanner-MED released motor
+[07:12:17.128] Logger-LOW attempting to log system state (cycle 4)
+[07:12:17.128] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:17.128] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:17.333] Logger-LOW released motor
+[07:12:17.585] Logger-LOW attempting to log system state (cycle 5)
+[07:12:17.585] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:17.585] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:17.789] Logger-LOW released motor
+[07:12:18.042] Logger-LOW attempting to log system state (cycle 1)
+[07:12:18.042] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:18.042] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:18.054] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:18.054] MotionPlanner-MED planning movement (cycle 1)
+[07:12:18.245] Logger-LOW released motor
+[07:12:18.246] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:18.246] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:18.266] SafetyMonitor-HIGH released motor
+[07:12:18.268] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:18.268] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:18.308] MotionPlanner-MED released motor
+[07:12:18.417] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:18.417] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:18.417] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:18.430] MotionPlanner-MED planning movement (cycle 2)
+[07:12:18.440] SafetyMonitor-HIGH released motor
+[07:12:18.461] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:18.461] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:18.496] Logger-LOW attempting to log system state (cycle 2)
+[07:12:18.502] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:18.503] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:18.503] MotionPlanner-MED released motor
+[07:12:18.591] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:18.628] MotionPlanner-MED planning movement (cycle 3)
+[07:12:18.704] Logger-LOW released motor
+[07:12:18.704] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:18.704] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:18.727] SafetyMonitor-HIGH released motor
+[07:12:18.728] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:18.728] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:18.772] MotionPlanner-MED released motor
+[07:12:18.878] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:18.878] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:18.878] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:18.894] MotionPlanner-MED planning movement (cycle 4)
+[07:12:18.900] SafetyMonitor-HIGH released motor
+[07:12:18.925] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:18.925] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:18.957] Logger-LOW attempting to log system state (cycle 3)
+[07:12:18.966] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:18.966] MotionPlanner-MED released motor
+[07:12:18.966] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:19.056] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:19.090] MotionPlanner-MED planning movement (cycle 5)
+[07:12:19.167] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:19.167] Logger-LOW released motor
+[07:12:19.167] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:19.192] SafetyMonitor-HIGH released motor
+[07:12:19.192] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:19.192] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:19.233] MotionPlanner-MED released motor
+[07:12:19.418] Logger-LOW attempting to log system state (cycle 4)
+[07:12:19.418] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:19.419] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:19.622] Logger-LOW released motor
+[07:12:19.874] Logger-LOW attempting to log system state (cycle 5)
+[07:12:19.874] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:19.874] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:20.077] Logger-LOW released motor
+[07:12:20.329] Logger-LOW attempting to log system state (cycle 1)
+[07:12:20.329] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:20.329] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:20.341] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:20.341] MotionPlanner-MED planning movement (cycle 1)
+[07:12:20.530] Logger-LOW released motor
+[07:12:20.530] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:20.530] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:20.554] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:20.555] SafetyMonitor-HIGH released motor
+[07:12:20.555] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:20.600] MotionPlanner-MED released motor
+[07:12:20.706] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:20.706] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:20.707] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:20.724] MotionPlanner-MED planning movement (cycle 2)
+[07:12:20.731] SafetyMonitor-HIGH released motor
+[07:12:20.758] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:20.758] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:20.784] Logger-LOW attempting to log system state (cycle 2)
+[07:12:20.802] MotionPlanner-MED released motor
+[07:12:20.802] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:20.802] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:20.882] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:20.924] MotionPlanner-MED planning movement (cycle 3)
+[07:12:21.003] Logger-LOW released motor
+[07:12:21.003] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:21.003] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:21.024] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:21.025] SafetyMonitor-HIGH released motor
+[07:12:21.025] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:21.067] MotionPlanner-MED released motor
+[07:12:21.178] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:21.178] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:21.178] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:21.191] MotionPlanner-MED planning movement (cycle 4)
+[07:12:21.198] SafetyMonitor-HIGH released motor
+[07:12:21.224] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:21.224] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:21.257] Logger-LOW attempting to log system state (cycle 3)
+[07:12:21.269] MotionPlanner-MED released motor
+[07:12:21.269] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:21.269] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:21.349] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:21.394] MotionPlanner-MED planning movement (cycle 5)
+[07:12:21.474] Logger-LOW released motor
+[07:12:21.474] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:21.475] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:21.495] SafetyMonitor-HIGH released motor
+[07:12:21.495] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:21.495] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:21.540] MotionPlanner-MED released motor
+[07:12:21.728] Logger-LOW attempting to log system state (cycle 4)
+[07:12:21.728] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:21.728] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:21.929] Logger-LOW released motor
+[07:12:22.183] Logger-LOW attempting to log system state (cycle 5)
+[07:12:22.183] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:22.183] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:22.387] Logger-LOW released motor
+[07:12:22.662] Logger-LOW attempting to log system state (cycle 1)
+[07:12:22.662] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:22.662] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:22.674] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:22.675] MotionPlanner-MED planning movement (cycle 1)
+[07:12:22.675] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:22.863] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:22.863] Logger-LOW released motor
+[07:12:22.863] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:22.864] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:22.884] SafetyMonitor-HIGH released motor
+[07:12:22.884] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:22.884] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:22.929] MotionPlanner-MED released motor
+[07:12:23.034] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:23.035] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:23.035] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:23.055] MotionPlanner-MED planning movement (cycle 2)
+[07:12:23.059] SafetyMonitor-HIGH released motor
+[07:12:23.089] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:23.090] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:23.114] Logger-LOW attempting to log system state (cycle 2)
+[07:12:23.131] MotionPlanner-MED released motor
+[07:12:23.131] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:23.131] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:23.213] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:23.213] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:23.257] MotionPlanner-MED planning movement (cycle 3)
+[07:12:23.333] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:23.333] Logger-LOW released motor
+[07:12:23.334] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:23.334] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:23.357] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:23.357] SafetyMonitor-HIGH released motor
+[07:12:23.358] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:23.399] MotionPlanner-MED released motor
+[07:12:23.511] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:23.511] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:23.511] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:23.524] MotionPlanner-MED planning movement (cycle 4)
+[07:12:23.535] SafetyMonitor-HIGH released motor
+[07:12:23.556] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:23.557] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:23.584] Logger-LOW attempting to log system state (cycle 3)
+[07:12:23.598] MotionPlanner-MED released motor
+[07:12:23.598] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:23.599] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:23.690] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:23.690] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:23.722] MotionPlanner-MED planning movement (cycle 5)
+[07:12:23.799] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:23.799] Logger-LOW released motor
+[07:12:23.799] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:23.800] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:23.824] SafetyMonitor-HIGH released motor
+[07:12:23.824] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:23.825] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:23.865] MotionPlanner-MED released motor
+[07:12:24.051] Logger-LOW attempting to log system state (cycle 4)
+[07:12:24.051] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:24.051] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:24.275] Logger-LOW released motor
+[07:12:24.528] Logger-LOW attempting to log system state (cycle 5)
+[07:12:24.528] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:24.529] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:24.730] Logger-LOW released motor
+[07:12:24.984] Logger-LOW attempting to log system state (cycle 1)
+[07:12:24.984] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:24.985] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:25.015] MotionPlanner-MED planning movement (cycle 1)
+[07:12:25.015] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:25.016] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:25.189] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:25.190] Logger-LOW released motor
+[07:12:25.190] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:25.191] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:25.215] SafetyMonitor-HIGH released motor
+[07:12:25.215] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:25.215] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:25.257] MotionPlanner-MED released motor
+[07:12:25.366] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:25.366] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:25.366] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:25.378] MotionPlanner-MED planning movement (cycle 2)
+[07:12:25.390] SafetyMonitor-HIGH released motor
+[07:12:25.410] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:25.410] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:25.440] Logger-LOW attempting to log system state (cycle 2)
+[07:12:25.455] MotionPlanner-MED released motor
+[07:12:25.455] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:25.456] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:25.544] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:25.544] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:25.578] MotionPlanner-MED planning movement (cycle 3)
+[07:12:25.660] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:25.660] Logger-LOW released motor
+[07:12:25.660] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:25.660] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:25.680] SafetyMonitor-HIGH released motor
+[07:12:25.681] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:25.681] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:25.723] MotionPlanner-MED released motor
+[07:12:25.832] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:25.832] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:25.832] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:25.844] MotionPlanner-MED planning movement (cycle 4)
+[07:12:25.852] SafetyMonitor-HIGH released motor
+[07:12:25.879] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:25.879] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:25.911] Logger-LOW attempting to log system state (cycle 3)
+[07:12:25.924] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:25.924] MotionPlanner-MED released motor
+[07:12:25.925] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:26.007] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:26.007] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:26.046] MotionPlanner-MED planning movement (cycle 5)
+[07:12:26.126] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:26.126] Logger-LOW released motor
+[07:12:26.127] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:26.127] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:26.147] SafetyMonitor-HIGH released motor
+[07:12:26.147] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:26.147] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:26.190] MotionPlanner-MED released motor
+[07:12:26.379] Logger-LOW attempting to log system state (cycle 4)
+[07:12:26.383] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:26.383] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:26.587] Logger-LOW released motor
+[07:12:26.840] Logger-LOW attempting to log system state (cycle 5)
+[07:12:26.841] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:26.841] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:27.042] Logger-LOW released motor
+[07:12:27.297] Logger-LOW attempting to log system state (cycle 1)
+[07:12:27.297] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:27.297] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:27.308] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:27.308] MotionPlanner-MED planning movement (cycle 1)
+[07:12:27.309] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:27.498] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:27.498] Logger-LOW released motor
+[07:12:27.498] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:27.498] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:27.523] SafetyMonitor-HIGH released motor
+[07:12:27.523] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:27.524] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:27.565] MotionPlanner-MED released motor
+[07:12:27.678] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:27.678] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:27.678] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:27.690] MotionPlanner-MED planning movement (cycle 2)
+[07:12:27.699] SafetyMonitor-HIGH released motor
+[07:12:27.724] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:27.724] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:27.750] Logger-LOW attempting to log system state (cycle 2)
+[07:12:27.769] MotionPlanner-MED released motor
+[07:12:27.769] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:27.769] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:27.853] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:27.853] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:27.890] MotionPlanner-MED planning movement (cycle 3)
+[07:12:27.974] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:27.977] Logger-LOW released motor
+[07:12:27.978] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:27.978] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:28.001] SafetyMonitor-HIGH released motor
+[07:12:28.001] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:28.001] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:28.044] MotionPlanner-MED released motor
+[07:12:28.153] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:28.153] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:28.153] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:28.165] MotionPlanner-MED planning movement (cycle 4)
+[07:12:28.175] SafetyMonitor-HIGH released motor
+[07:12:28.195] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:28.195] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:28.229] Logger-LOW attempting to log system state (cycle 3)
+[07:12:28.239] MotionPlanner-MED released motor
+[07:12:28.239] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:28.239] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:28.327] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:28.328] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:28.360] MotionPlanner-MED planning movement (cycle 5)
+[07:12:28.444] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:28.445] Logger-LOW released motor
+[07:12:28.446] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:28.446] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:28.472] SafetyMonitor-HIGH released motor
+[07:12:28.472] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:28.472] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:28.516] MotionPlanner-MED released motor
+[07:12:28.697] Logger-LOW attempting to log system state (cycle 4)
+[07:12:28.697] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:28.697] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:28.902] Logger-LOW released motor
+[07:12:29.157] Logger-LOW attempting to log system state (cycle 5)
+[07:12:29.158] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:29.158] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:29.360] Logger-LOW released motor
+[07:12:29.611] Logger-LOW attempting to log system state (cycle 1)
+[07:12:29.612] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:29.612] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:29.623] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:29.624] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:29.624] MotionPlanner-MED planning movement (cycle 1)
+[07:12:29.835] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:29.835] Logger-LOW released motor
+[07:12:29.836] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:29.836] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:29.856] SafetyMonitor-HIGH released motor
+[07:12:29.857] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:29.857] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:29.902] MotionPlanner-MED released motor
+[07:12:30.010] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:30.011] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:30.012] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:30.028] MotionPlanner-MED planning movement (cycle 2)
+[07:12:30.034] SafetyMonitor-HIGH released motor
+[07:12:30.058] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:30.058] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:30.089] Logger-LOW attempting to log system state (cycle 2)
+[07:12:30.101] MotionPlanner-MED released motor
+[07:12:30.101] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:30.101] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:30.184] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:30.184] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:30.224] MotionPlanner-MED planning movement (cycle 3)
+[07:12:30.306] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:30.307] Logger-LOW released motor
+[07:12:30.307] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:30.307] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:30.328] SafetyMonitor-HIGH released motor
+[07:12:30.328] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:30.329] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:30.374] MotionPlanner-MED released motor
+[07:12:30.480] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:30.481] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:30.481] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:30.495] MotionPlanner-MED planning movement (cycle 4)
+[07:12:30.502] SafetyMonitor-HIGH released motor
+[07:12:30.527] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:30.528] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:30.558] Logger-LOW attempting to log system state (cycle 3)
+[07:12:30.573] MotionPlanner-MED released motor
+[07:12:30.574] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:30.574] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:30.657] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:30.657] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:30.699] MotionPlanner-MED planning movement (cycle 5)
+[07:12:30.779] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:30.779] Logger-LOW released motor
+[07:12:30.779] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:30.779] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:30.802] SafetyMonitor-HIGH released motor
+[07:12:30.803] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:30.803] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:30.843] MotionPlanner-MED released motor
+[07:12:31.029] Logger-LOW attempting to log system state (cycle 4)
+[07:12:31.029] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:31.030] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:31.232] Logger-LOW released motor
+[07:12:31.482] Logger-LOW attempting to log system state (cycle 5)
+[07:12:31.483] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:31.483] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:31.685] Logger-LOW released motor
+[07:12:31.941] Logger-LOW attempting to log system state (cycle 1)
+[07:12:31.941] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:31.941] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:31.951] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:31.952] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:31.952] MotionPlanner-MED planning movement (cycle 1)
+[07:12:32.145] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:32.146] Logger-LOW released motor
+[07:12:32.146] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:32.146] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:32.167] SafetyMonitor-HIGH released motor
+[07:12:32.167] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:32.167] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:32.209] MotionPlanner-MED released motor
+[07:12:32.349] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:32.350] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:32.350] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:32.352] MotionPlanner-MED planning movement (cycle 2)
+[07:12:32.388] SafetyMonitor-HIGH released motor
+[07:12:32.388] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:32.388] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:32.404] Logger-LOW attempting to log system state (cycle 2)
+[07:12:32.437] MotionPlanner-MED released motor
+[07:12:32.438] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:32.438] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:32.541] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:32.541] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:32.558] MotionPlanner-MED planning movement (cycle 3)
+[07:12:32.640] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:32.641] Logger-LOW released motor
+[07:12:32.641] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:32.641] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:32.663] SafetyMonitor-HIGH released motor
+[07:12:32.663] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:32.664] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:32.707] MotionPlanner-MED released motor
+[07:12:32.817] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:32.817] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:32.817] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:32.828] MotionPlanner-MED planning movement (cycle 4)
+[07:12:32.842] SafetyMonitor-HIGH released motor
+[07:12:32.858] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:32.859] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:32.893] Logger-LOW attempting to log system state (cycle 3)
+[07:12:32.901] MotionPlanner-MED released motor
+[07:12:32.901] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:32.901] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:32.996] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:32.996] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:33.028] MotionPlanner-MED planning movement (cycle 5)
+[07:12:33.107] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:33.107] Logger-LOW released motor
+[07:12:33.107] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:33.107] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:33.128] SafetyMonitor-HIGH released motor
+[07:12:33.128] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:33.128] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:33.173] MotionPlanner-MED released motor
+[07:12:33.358] Logger-LOW attempting to log system state (cycle 4)
+[07:12:33.358] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:33.358] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:33.559] Logger-LOW released motor
+[07:12:33.809] Logger-LOW attempting to log system state (cycle 5)
+[07:12:33.809] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:33.809] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:34.010] Logger-LOW released motor
+[07:12:34.264] Logger-LOW attempting to log system state (cycle 1)
+[07:12:34.264] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:34.264] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:34.275] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:34.275] MotionPlanner-MED planning movement (cycle 1)
+[07:12:34.275] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:34.468] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:34.468] Logger-LOW released motor
+[07:12:34.469] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:34.469] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:34.490] SafetyMonitor-HIGH released motor
+[07:12:34.490] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:34.491] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:34.532] MotionPlanner-MED released motor
+[07:12:34.643] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:34.644] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:34.644] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:34.656] MotionPlanner-MED planning movement (cycle 2)
+[07:12:34.668] SafetyMonitor-HIGH released motor
+[07:12:34.691] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:34.691] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:34.723] Logger-LOW attempting to log system state (cycle 2)
+[07:12:34.732] MotionPlanner-MED released motor
+[07:12:34.732] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:34.732] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:34.823] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:34.823] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:34.857] MotionPlanner-MED planning movement (cycle 3)
+[07:12:34.933] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:34.934] Logger-LOW released motor
+[07:12:34.934] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:34.934] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:34.957] SafetyMonitor-HIGH released motor
+[07:12:34.957] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:34.958] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:34.999] MotionPlanner-MED released motor
+[07:12:35.112] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:35.112] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:35.112] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:35.124] MotionPlanner-MED planning movement (cycle 4)
+[07:12:35.133] SafetyMonitor-HIGH released motor
+[07:12:35.157] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:35.157] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:35.184] Logger-LOW attempting to log system state (cycle 3)
+[07:12:35.202] MotionPlanner-MED released motor
+[07:12:35.202] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:35.203] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:35.285] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:35.285] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:35.325] MotionPlanner-MED planning movement (cycle 5)
+[07:12:35.407] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:35.407] Logger-LOW released motor
+[07:12:35.407] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:35.407] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:35.428] SafetyMonitor-HIGH released motor
+[07:12:35.429] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:35.429] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:35.472] MotionPlanner-MED released motor
+[07:12:35.659] Logger-LOW attempting to log system state (cycle 4)
+[07:12:35.659] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:35.659] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:35.860] Logger-LOW released motor
+[07:12:36.112] Logger-LOW attempting to log system state (cycle 5)
+[07:12:36.112] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:36.112] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:36.312] Logger-LOW released motor
+[07:12:36.568] Logger-LOW attempting to log system state (cycle 1)
+[07:12:36.568] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:36.568] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:36.579] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:36.579] MotionPlanner-MED planning movement (cycle 1)
+[07:12:36.579] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:36.773] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:36.773] Logger-LOW released motor
+[07:12:36.774] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:36.774] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:36.794] SafetyMonitor-HIGH released motor
+[07:12:36.794] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:36.794] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:36.836] MotionPlanner-MED released motor
+[07:12:36.949] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:36.949] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:36.949] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:36.957] MotionPlanner-MED planning movement (cycle 2)
+[07:12:36.974] SafetyMonitor-HIGH released motor
+[07:12:36.990] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:36.990] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:37.029] Logger-LOW attempting to log system state (cycle 2)
+[07:12:37.034] MotionPlanner-MED released motor
+[07:12:37.034] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:37.034] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:37.128] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:37.128] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:37.158] MotionPlanner-MED planning movement (cycle 3)
+[07:12:37.238] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:37.238] Logger-LOW released motor
+[07:12:37.238] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:37.238] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:37.259] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:37.259] SafetyMonitor-HIGH released motor
+[07:12:37.259] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:37.303] MotionPlanner-MED released motor
+[07:12:37.414] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:37.414] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:37.414] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:37.514] MotionPlanner-MED planning movement (cycle 4)
+[07:12:37.514] Logger-LOW attempting to log system state (cycle 3)
+[07:12:37.514] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:37.514] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:37.515] SafetyMonitor-HIGH released motor
+[07:12:37.670] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:37.670] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:37.716] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:37.716] Logger-LOW released motor
+[07:12:37.717] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:37.717] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:37.758] MotionPlanner-MED released motor
+[07:12:37.758] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:37.758] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:37.780] SafetyMonitor-HIGH released motor
+[07:12:37.879] MotionPlanner-MED planning movement (cycle 5)
+[07:12:37.913] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:37.913] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:37.956] MotionPlanner-MED released motor
+[07:12:37.967] Logger-LOW attempting to log system state (cycle 4)
+[07:12:37.967] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:37.967] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:38.173] Logger-LOW released motor
+[07:12:38.426] Logger-LOW attempting to log system state (cycle 5)
+[07:12:38.426] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:38.427] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:38.631] Logger-LOW released motor
+[07:12:38.885] Logger-LOW attempting to log system state (cycle 1)
+[07:12:38.885] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:38.885] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:38.895] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:38.895] MotionPlanner-MED planning movement (cycle 1)
+[07:12:38.895] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:39.089] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:39.089] Logger-LOW released motor
+[07:12:39.090] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:39.090] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:39.110] SafetyMonitor-HIGH released motor
+[07:12:39.111] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:39.111] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:39.152] MotionPlanner-MED released motor
+[07:12:39.265] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:39.265] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:39.265] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:39.274] MotionPlanner-MED planning movement (cycle 2)
+[07:12:39.289] SafetyMonitor-HIGH released motor
+[07:12:39.306] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:39.307] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:39.344] Logger-LOW attempting to log system state (cycle 2)
+[07:12:39.351] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:39.352] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:39.353] MotionPlanner-MED released motor
+[07:12:39.440] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:39.440] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:39.478] MotionPlanner-MED planning movement (cycle 3)
+[07:12:39.555] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:39.555] Logger-LOW released motor
+[07:12:39.556] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:39.556] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:39.578] SafetyMonitor-HIGH released motor
+[07:12:39.578] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:39.578] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:39.625] MotionPlanner-MED released motor
+[07:12:39.728] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:39.728] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:39.728] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:39.746] MotionPlanner-MED planning movement (cycle 4)
+[07:12:39.749] SafetyMonitor-HIGH released motor
+[07:12:39.781] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:39.781] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:39.806] Logger-LOW attempting to log system state (cycle 3)
+[07:12:39.822] MotionPlanner-MED released motor
+[07:12:39.822] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:39.822] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:39.904] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:39.904] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:39.943] MotionPlanner-MED planning movement (cycle 5)
+[07:12:40.025] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:40.025] Logger-LOW released motor
+[07:12:40.026] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:40.026] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:40.048] SafetyMonitor-HIGH released motor
+[07:12:40.049] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:40.050] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:40.095] MotionPlanner-MED released motor
+[07:12:40.278] Logger-LOW attempting to log system state (cycle 4)
+[07:12:40.278] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:40.278] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:40.480] Logger-LOW released motor
+[07:12:40.731] Logger-LOW attempting to log system state (cycle 5)
+[07:12:40.731] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:40.731] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:40.933] Logger-LOW released motor
+[07:12:41.184] Logger-LOW attempting to log system state (cycle 1)
+[07:12:41.184] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:41.184] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:41.194] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:41.195] MotionPlanner-MED planning movement (cycle 1)
+[07:12:41.195] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:41.389] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:41.389] Logger-LOW released motor
+[07:12:41.389] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:41.390] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:41.413] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:41.413] SafetyMonitor-HIGH released motor
+[07:12:41.414] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:41.457] MotionPlanner-MED released motor
+[07:12:41.564] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:41.565] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:41.565] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:41.578] MotionPlanner-MED planning movement (cycle 2)
+[07:12:41.590] SafetyMonitor-HIGH released motor
+[07:12:41.609] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:41.609] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:41.642] Logger-LOW attempting to log system state (cycle 2)
+[07:12:41.654] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:41.654] MotionPlanner-MED released motor
+[07:12:41.654] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:41.741] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:41.741] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:41.778] MotionPlanner-MED planning movement (cycle 3)
+[07:12:41.856] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:41.857] Logger-LOW released motor
+[07:12:41.857] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:41.857] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:41.877] SafetyMonitor-HIGH released motor
+[07:12:41.878] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:41.878] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:41.923] MotionPlanner-MED released motor
+[07:12:42.030] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:42.030] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:42.030] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:42.044] MotionPlanner-MED planning movement (cycle 4)
+[07:12:42.052] SafetyMonitor-HIGH released motor
+[07:12:42.078] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:42.079] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:42.107] Logger-LOW attempting to log system state (cycle 3)
+[07:12:42.122] MotionPlanner-MED released motor
+[07:12:42.123] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:42.123] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:42.202] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:42.203] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:42.244] MotionPlanner-MED planning movement (cycle 5)
+[07:12:42.420] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:42.420] Logger-LOW released motor
+[07:12:42.421] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:42.421] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:42.462] SafetyMonitor-HIGH released motor
+[07:12:42.462] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:42.462] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:42.510] MotionPlanner-MED released motor
+[07:12:42.675] Logger-LOW attempting to log system state (cycle 4)
+[07:12:42.675] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:42.675] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:42.882] Logger-LOW released motor
+[07:12:43.135] Logger-LOW attempting to log system state (cycle 5)
+[07:12:43.135] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:43.135] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:43.340] Logger-LOW released motor
+[07:12:43.595] Logger-LOW attempting to log system state (cycle 1)
+[07:12:43.595] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:43.595] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:43.608] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:43.608] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:43.608] MotionPlanner-MED planning movement (cycle 1)
+[07:12:43.799] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:43.799] Logger-LOW released motor
+[07:12:43.800] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:43.800] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:43.823] SafetyMonitor-HIGH released motor
+[07:12:43.823] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:43.823] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:43.869] MotionPlanner-MED released motor
+[07:12:43.975] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:43.975] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:43.975] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:43.991] MotionPlanner-MED planning movement (cycle 2)
+[07:12:43.998] SafetyMonitor-HIGH released motor
+[07:12:44.024] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:44.024] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:44.055] Logger-LOW attempting to log system state (cycle 2)
+[07:12:44.065] MotionPlanner-MED released motor
+[07:12:44.065] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:44.065] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:44.152] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:44.152] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:44.190] MotionPlanner-MED planning movement (cycle 3)
+[07:12:44.270] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:44.270] Logger-LOW released motor
+[07:12:44.270] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:44.270] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:44.292] SafetyMonitor-HIGH released motor
+[07:12:44.293] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:44.293] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:44.333] MotionPlanner-MED released motor
+[07:12:44.445] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:44.445] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:44.445] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:44.458] MotionPlanner-MED planning movement (cycle 4)
+[07:12:44.470] SafetyMonitor-HIGH released motor
+[07:12:44.492] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:44.492] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:44.525] Logger-LOW attempting to log system state (cycle 3)
+[07:12:44.533] MotionPlanner-MED released motor
+[07:12:44.533] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:44.533] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:44.625] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:44.627] Priority inheritance: Logger-LOW priority 2 → 9
+[07:12:44.659] MotionPlanner-MED planning movement (cycle 5)
+[07:12:44.734] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:44.734] Logger-LOW released motor
+[07:12:44.734] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:44.734] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:44.755] SafetyMonitor-HIGH released motor
+[07:12:44.756] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:44.756] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:44.798] MotionPlanner-MED released motor
+[07:12:44.985] Logger-LOW attempting to log system state (cycle 4)
+[07:12:44.985] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:44.985] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:45.189] Logger-LOW released motor
+[07:12:45.440] Logger-LOW attempting to log system state (cycle 5)
+[07:12:45.441] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:45.441] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:45.641] Logger-LOW released motor
+[07:12:45.892] Logger-LOW attempting to log system state (cycle 1)
+[07:12:45.893] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:45.893] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:45.893] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:45.906] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:45.907] MotionPlanner-MED planning movement (cycle 1)
+[07:12:46.094] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:46.094] Logger-LOW released motor
+[07:12:46.094] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.094] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:46.094] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:46.115] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:46.115] SafetyMonitor-HIGH released motor
+[07:12:46.115] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.116] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:46.116] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:46.156] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:46.157] MotionPlanner-MED released motor
+[07:12:46.271] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:46.271] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.271] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:46.271] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:46.278] MotionPlanner-MED planning movement (cycle 2)
+[07:12:46.295] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:46.295] SafetyMonitor-HIGH released motor
+[07:12:46.312] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.312] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:46.312] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:46.345] Logger-LOW attempting to log system state (cycle 2)
+[07:12:46.353] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:46.353] MotionPlanner-MED released motor
+[07:12:46.353] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.353] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:46.353] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:46.446] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:46.478] MotionPlanner-MED planning movement (cycle 3)
+[07:12:46.558] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:46.558] Logger-LOW released motor
+[07:12:46.558] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.558] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:46.558] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:46.578] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:46.578] SafetyMonitor-HIGH released motor
+[07:12:46.579] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.579] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:46.579] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:46.624] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:46.624] MotionPlanner-MED released motor
+[07:12:46.729] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:46.729] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.729] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:46.729] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:46.749] MotionPlanner-MED planning movement (cycle 4)
+[07:12:46.752] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:46.752] SafetyMonitor-HIGH released motor
+[07:12:46.782] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.782] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:46.782] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:46.811] Logger-LOW attempting to log system state (cycle 3)
+[07:12:46.824] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:46.824] MotionPlanner-MED released motor
+[07:12:46.824] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:46.824] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:46.825] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:46.906] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:46.950] MotionPlanner-MED planning movement (cycle 5)
+[07:12:47.028] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:47.029] Logger-LOW released motor
+[07:12:47.029] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:47.029] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:47.029] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:47.051] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:47.051] SafetyMonitor-HIGH released motor
+[07:12:47.051] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:47.051] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:47.051] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:47.094] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:47.094] MotionPlanner-MED released motor
+[07:12:47.283] Logger-LOW attempting to log system state (cycle 4)
+[07:12:47.283] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:47.283] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:47.283] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:47.488] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:47.488] Logger-LOW released motor
+[07:12:47.741] Logger-LOW attempting to log system state (cycle 5)
+[07:12:47.741] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:47.741] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:47.741] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:47.944] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:47.944] Logger-LOW released motor
+[07:12:48.200] Logger-LOW attempting to log system state (cycle 1)
+[07:12:48.200] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.200] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:48.200] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:48.213] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:48.213] MotionPlanner-MED planning movement (cycle 1)
+[07:12:48.403] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:48.403] Logger-LOW released motor
+[07:12:48.403] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.403] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:48.404] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:48.424] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:48.424] SafetyMonitor-HIGH released motor
+[07:12:48.424] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.424] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:48.424] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:48.466] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:48.466] MotionPlanner-MED released motor
+[07:12:48.578] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:48.578] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.579] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:48.579] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:48.590] MotionPlanner-MED planning movement (cycle 2)
+[07:12:48.604] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:48.604] SafetyMonitor-HIGH released motor
+[07:12:48.624] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.624] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:48.624] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:48.656] Logger-LOW attempting to log system state (cycle 2)
+[07:12:48.669] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:48.669] MotionPlanner-MED released motor
+[07:12:48.669] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.669] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:48.669] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:48.757] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:48.790] MotionPlanner-MED planning movement (cycle 3)
+[07:12:48.874] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:48.874] Logger-LOW released motor
+[07:12:48.875] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.875] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:48.875] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:48.899] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:48.899] SafetyMonitor-HIGH released motor
+[07:12:48.899] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:48.900] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:48.900] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:48.940] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:48.940] MotionPlanner-MED released motor
+[07:12:49.050] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:49.050] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.050] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:49.050] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:49.061] MotionPlanner-MED planning movement (cycle 4)
+[07:12:49.072] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:49.072] SafetyMonitor-HIGH released motor
+[07:12:49.095] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.095] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:49.095] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:49.127] Logger-LOW attempting to log system state (cycle 3)
+[07:12:49.139] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:49.139] MotionPlanner-MED released motor
+[07:12:49.139] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.139] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:49.139] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:49.225] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:49.263] MotionPlanner-MED planning movement (cycle 5)
+[07:12:49.340] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:49.341] Logger-LOW released motor
+[07:12:49.341] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.341] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:49.341] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:49.363] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:49.363] SafetyMonitor-HIGH released motor
+[07:12:49.363] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.363] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:49.363] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:49.406] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:49.407] MotionPlanner-MED released motor
+[07:12:49.596] Logger-LOW attempting to log system state (cycle 4)
+[07:12:49.596] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:49.596] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:49.597] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:49.802] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:49.802] Logger-LOW released motor
+[07:12:50.057] Logger-LOW attempting to log system state (cycle 5)
+[07:12:50.057] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.057] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:50.058] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:50.263] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:50.263] Logger-LOW released motor
+[07:12:50.515] Logger-LOW attempting to log system state (cycle 1)
+[07:12:50.516] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.516] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:50.516] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:50.528] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:50.528] MotionPlanner-MED planning movement (cycle 1)
+[07:12:50.721] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:50.721] Logger-LOW released motor
+[07:12:50.721] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.721] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:50.721] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:50.745] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:50.745] SafetyMonitor-HIGH released motor
+[07:12:50.745] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.745] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:50.746] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:50.790] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:50.791] MotionPlanner-MED released motor
+[07:12:50.900] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:50.900] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.900] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:50.901] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:50.911] MotionPlanner-MED planning movement (cycle 2)
+[07:12:50.923] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:50.923] SafetyMonitor-HIGH released motor
+[07:12:50.944] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.944] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:50.944] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:50.974] Logger-LOW attempting to log system state (cycle 2)
+[07:12:50.985] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:50.985] MotionPlanner-MED released motor
+[07:12:50.985] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:50.985] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:50.986] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:51.074] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:51.107] MotionPlanner-MED planning movement (cycle 3)
+[07:12:51.191] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:51.191] Logger-LOW released motor
+[07:12:51.191] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.191] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:51.191] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:51.216] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:51.216] SafetyMonitor-HIGH released motor
+[07:12:51.216] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.217] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:51.217] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:51.258] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:51.258] MotionPlanner-MED released motor
+[07:12:51.372] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:51.372] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.372] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:51.373] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:51.379] MotionPlanner-MED planning movement (cycle 4)
+[07:12:51.394] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:51.394] SafetyMonitor-HIGH released motor
+[07:12:51.414] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.414] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:51.414] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:51.561] Logger-LOW attempting to log system state (cycle 3)
+[07:12:51.561] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:51.562] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:51.562] MotionPlanner-MED released motor
+[07:12:51.562] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.562] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:51.562] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:51.683] MotionPlanner-MED planning movement (cycle 5)
+[07:12:51.768] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:51.768] Logger-LOW released motor
+[07:12:51.768] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.768] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:51.768] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:51.788] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:51.788] SafetyMonitor-HIGH released motor
+[07:12:51.788] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:51.788] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:51.788] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:51.829] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:51.830] MotionPlanner-MED released motor
+[07:12:52.023] Logger-LOW attempting to log system state (cycle 4)
+[07:12:52.023] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:52.023] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:52.024] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:52.228] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:52.228] Logger-LOW released motor
+[07:12:52.481] Logger-LOW attempting to log system state (cycle 5)
+[07:12:52.481] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:52.481] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:52.482] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:52.682] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:52.682] Logger-LOW released motor
+[07:12:52.937] Logger-LOW attempting to log system state (cycle 1)
+[07:12:52.938] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:52.938] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:52.938] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:52.948] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:52.948] MotionPlanner-MED planning movement (cycle 1)
+[07:12:53.143] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:53.143] Logger-LOW released motor
+[07:12:53.143] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.143] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:53.143] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:53.168] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:53.168] SafetyMonitor-HIGH released motor
+[07:12:53.168] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.168] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:53.168] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:53.214] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:53.214] MotionPlanner-MED released motor
+[07:12:53.322] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:53.322] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.322] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:53.323] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:53.334] MotionPlanner-MED planning movement (cycle 2)
+[07:12:53.344] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:53.344] SafetyMonitor-HIGH released motor
+[07:12:53.370] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.370] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:53.370] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:53.395] Logger-LOW attempting to log system state (cycle 2)
+[07:12:53.413] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:53.413] MotionPlanner-MED released motor
+[07:12:53.414] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.414] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:53.414] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:53.495] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:53.537] MotionPlanner-MED planning movement (cycle 3)
+[07:12:53.616] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:53.616] Logger-LOW released motor
+[07:12:53.617] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.617] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:53.617] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:53.640] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:53.641] SafetyMonitor-HIGH released motor
+[07:12:53.641] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.641] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:53.641] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:53.682] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:53.682] MotionPlanner-MED released motor
+[07:12:53.792] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:53.792] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.792] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:53.792] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:53.806] MotionPlanner-MED planning movement (cycle 4)
+[07:12:53.812] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:53.813] SafetyMonitor-HIGH released motor
+[07:12:53.838] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.838] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:53.838] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:53.872] Logger-LOW attempting to log system state (cycle 3)
+[07:12:53.878] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:53.878] MotionPlanner-MED released motor
+[07:12:53.878] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:53.878] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:53.878] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:53.968] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:53.999] MotionPlanner-MED planning movement (cycle 5)
+[07:12:54.083] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:54.084] Logger-LOW released motor
+[07:12:54.084] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:54.084] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:54.084] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:54.106] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:54.107] SafetyMonitor-HIGH released motor
+[07:12:54.107] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:54.108] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:54.108] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:54.153] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:54.153] MotionPlanner-MED released motor
+[07:12:54.334] Logger-LOW attempting to log system state (cycle 4)
+[07:12:54.334] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:54.334] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:54.334] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:54.536] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:54.536] Logger-LOW released motor
+[07:12:54.790] Logger-LOW attempting to log system state (cycle 5)
+[07:12:54.791] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:54.791] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:54.791] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:54.991] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:54.991] Logger-LOW released motor
+[07:12:55.242] Logger-LOW attempting to log system state (cycle 1)
+[07:12:55.242] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.242] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:55.242] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:55.252] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:55.252] MotionPlanner-MED planning movement (cycle 1)
+[07:12:55.445] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:55.446] Logger-LOW released motor
+[07:12:55.446] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.446] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:55.446] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:55.466] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:55.466] SafetyMonitor-HIGH released motor
+[07:12:55.467] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.467] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:55.467] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:55.511] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:55.511] MotionPlanner-MED released motor
+[07:12:55.622] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:55.622] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.622] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:55.622] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:55.632] MotionPlanner-MED planning movement (cycle 2)
+[07:12:55.646] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:55.646] SafetyMonitor-HIGH released motor
+[07:12:55.665] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.665] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:55.665] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:55.701] Logger-LOW attempting to log system state (cycle 2)
+[07:12:55.706] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:55.707] MotionPlanner-MED released motor
+[07:12:55.707] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.707] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:55.707] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:55.799] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:55.828] MotionPlanner-MED planning movement (cycle 3)
+[07:12:55.908] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:55.908] Logger-LOW released motor
+[07:12:55.908] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.908] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:55.908] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:55.930] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:55.930] SafetyMonitor-HIGH released motor
+[07:12:55.930] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:55.930] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:55.930] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:55.974] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:55.974] MotionPlanner-MED released motor
+[07:12:56.082] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:56.082] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.082] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:56.082] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:56.095] MotionPlanner-MED planning movement (cycle 4)
+[07:12:56.103] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:56.103] SafetyMonitor-HIGH released motor
+[07:12:56.127] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.127] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:56.128] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:56.163] Logger-LOW attempting to log system state (cycle 3)
+[07:12:56.171] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:56.171] MotionPlanner-MED released motor
+[07:12:56.171] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.171] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:56.171] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:56.256] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:56.295] MotionPlanner-MED planning movement (cycle 5)
+[07:12:56.374] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:56.374] Logger-LOW released motor
+[07:12:56.374] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.374] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:56.374] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:56.400] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:56.400] SafetyMonitor-HIGH released motor
+[07:12:56.400] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.400] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:56.400] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:56.440] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:56.440] MotionPlanner-MED released motor
+[07:12:56.628] Logger-LOW attempting to log system state (cycle 4)
+[07:12:56.628] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:56.628] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:56.628] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:56.829] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:56.829] Logger-LOW released motor
+[07:12:57.082] Logger-LOW attempting to log system state (cycle 5)
+[07:12:57.082] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.082] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:57.082] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:57.284] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:57.284] Logger-LOW released motor
+[07:12:57.534] Logger-LOW attempting to log system state (cycle 1)
+[07:12:57.534] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.535] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:57.535] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:57.545] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:57.545] MotionPlanner-MED planning movement (cycle 1)
+[07:12:57.736] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:57.736] Logger-LOW released motor
+[07:12:57.736] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.736] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:57.736] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:57.757] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:57.757] SafetyMonitor-HIGH released motor
+[07:12:57.757] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.757] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:57.757] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:57.801] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:57.801] MotionPlanner-MED released motor
+[07:12:57.910] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:12:57.910] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.911] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:57.911] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:57.926] MotionPlanner-MED planning movement (cycle 2)
+[07:12:57.932] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:57.932] SafetyMonitor-HIGH released motor
+[07:12:57.956] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.956] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:57.957] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:57.987] Logger-LOW attempting to log system state (cycle 2)
+[07:12:57.999] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:57.999] MotionPlanner-MED released motor
+[07:12:57.999] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:57.999] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:57.999] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:58.082] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:12:58.124] MotionPlanner-MED planning movement (cycle 3)
+[07:12:58.200] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:58.201] Logger-LOW released motor
+[07:12:58.201] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.201] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:58.201] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:58.225] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:58.225] SafetyMonitor-HIGH released motor
+[07:12:58.225] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.225] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:58.225] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:58.266] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:58.266] MotionPlanner-MED released motor
+[07:12:58.376] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:12:58.376] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.376] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:58.376] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:58.390] MotionPlanner-MED planning movement (cycle 4)
+[07:12:58.396] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:58.396] SafetyMonitor-HIGH released motor
+[07:12:58.424] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.424] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:58.424] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:58.455] Logger-LOW attempting to log system state (cycle 3)
+[07:12:58.466] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:58.466] MotionPlanner-MED released motor
+[07:12:58.466] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.466] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:58.466] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:58.549] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:12:58.590] MotionPlanner-MED planning movement (cycle 5)
+[07:12:58.668] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:58.668] Logger-LOW released motor
+[07:12:58.669] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.669] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:12:58.669] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:12:58.690] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:12:58.691] SafetyMonitor-HIGH released motor
+[07:12:58.691] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.691] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:12:58.691] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:12:58.731] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:12:58.731] MotionPlanner-MED released motor
+[07:12:58.923] Logger-LOW attempting to log system state (cycle 4)
+[07:12:58.923] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:58.923] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:58.923] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:59.124] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:59.124] Logger-LOW released motor
+[07:12:59.377] Logger-LOW attempting to log system state (cycle 5)
+[07:12:59.378] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:59.378] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:59.378] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:59.581] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:12:59.582] Logger-LOW released motor
+[07:12:59.832] Logger-LOW attempting to log system state (cycle 1)
+[07:12:59.833] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:12:59.833] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:12:59.833] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:12:59.845] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:12:59.846] MotionPlanner-MED planning movement (cycle 1)
+[07:13:00.036] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:00.036] Logger-LOW released motor
+[07:13:00.036] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.037] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:00.037] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:00.057] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:00.057] SafetyMonitor-HIGH released motor
+[07:13:00.057] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.058] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:00.058] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:00.100] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:00.100] MotionPlanner-MED released motor
+[07:13:00.211] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:13:00.211] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.211] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:00.212] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:00.224] MotionPlanner-MED planning movement (cycle 2)
+[07:13:00.234] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:00.234] SafetyMonitor-HIGH released motor
+[07:13:00.257] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.257] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:00.258] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:00.290] Logger-LOW attempting to log system state (cycle 2)
+[07:13:00.301] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:00.301] MotionPlanner-MED released motor
+[07:13:00.301] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.301] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:00.301] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:00.385] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:13:00.424] MotionPlanner-MED planning movement (cycle 3)
+[07:13:00.506] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:00.507] Logger-LOW released motor
+[07:13:00.507] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.507] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:00.507] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:00.531] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:00.532] SafetyMonitor-HIGH released motor
+[07:13:00.532] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.532] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:00.532] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:00.575] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:00.575] MotionPlanner-MED released motor
+[07:13:00.682] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:13:00.683] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.683] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:00.683] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:00.700] MotionPlanner-MED planning movement (cycle 4)
+[07:13:00.707] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:00.707] SafetyMonitor-HIGH released motor
+[07:13:00.730] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.730] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:00.730] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:00.762] Logger-LOW attempting to log system state (cycle 3)
+[07:13:00.774] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:00.774] MotionPlanner-MED released motor
+[07:13:00.774] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.775] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:00.775] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:00.857] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:13:00.896] MotionPlanner-MED planning movement (cycle 5)
+[07:13:00.978] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:00.978] Logger-LOW released motor
+[07:13:00.978] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:00.978] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:00.978] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:01.000] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:01.000] SafetyMonitor-HIGH released motor
+[07:13:01.000] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:01.000] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:01.000] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:01.044] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:01.044] MotionPlanner-MED released motor
+[07:13:01.228] Logger-LOW attempting to log system state (cycle 4)
+[07:13:01.228] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:01.228] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:01.229] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:01.433] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:01.433] Logger-LOW released motor
+[07:13:01.688] Logger-LOW attempting to log system state (cycle 5)
+[07:13:01.688] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:01.688] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:01.688] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:01.890] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:01.891] Logger-LOW released motor
+[07:13:02.141] Logger-LOW attempting to log system state (cycle 1)
+[07:13:02.141] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.141] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:02.141] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:02.153] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:13:02.153] MotionPlanner-MED planning movement (cycle 1)
+[07:13:02.342] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:02.342] Logger-LOW released motor
+[07:13:02.342] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.342] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:02.342] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:02.363] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:02.363] SafetyMonitor-HIGH released motor
+[07:13:02.363] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.363] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:02.364] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:02.406] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:02.407] MotionPlanner-MED released motor
+[07:13:02.515] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:13:02.515] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.515] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:02.515] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:02.528] MotionPlanner-MED planning movement (cycle 2)
+[07:13:02.539] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:02.539] SafetyMonitor-HIGH released motor
+[07:13:02.561] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.561] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:02.561] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:02.596] Logger-LOW attempting to log system state (cycle 2)
+[07:13:02.604] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:02.604] MotionPlanner-MED released motor
+[07:13:02.604] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.604] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:02.604] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:02.690] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:13:02.728] MotionPlanner-MED planning movement (cycle 3)
+[07:13:02.809] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:02.809] Logger-LOW released motor
+[07:13:02.809] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.809] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:02.809] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:02.831] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:02.831] SafetyMonitor-HIGH released motor
+[07:13:02.831] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.831] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:02.831] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:02.874] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:02.874] MotionPlanner-MED released motor
+[07:13:02.981] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:13:02.981] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:02.981] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:02.981] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:02.996] MotionPlanner-MED planning movement (cycle 4)
+[07:13:03.004] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:03.004] SafetyMonitor-HIGH released motor
+[07:13:03.026] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.026] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:03.026] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:03.062] Logger-LOW attempting to log system state (cycle 3)
+[07:13:03.069] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:03.069] MotionPlanner-MED released motor
+[07:13:03.070] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.070] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:03.070] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:03.157] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:13:03.192] MotionPlanner-MED planning movement (cycle 5)
+[07:13:03.274] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:03.274] Logger-LOW released motor
+[07:13:03.274] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.275] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:03.275] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:03.296] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:03.296] SafetyMonitor-HIGH released motor
+[07:13:03.297] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.297] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:03.297] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:03.337] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:03.338] MotionPlanner-MED released motor
+[07:13:03.528] Logger-LOW attempting to log system state (cycle 4)
+[07:13:03.528] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.528] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:03.528] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:03.730] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:03.730] Logger-LOW released motor
+[07:13:03.984] Logger-LOW attempting to log system state (cycle 5)
+[07:13:03.984] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:03.984] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:03.984] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:04.188] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:04.189] Logger-LOW released motor
+[07:13:04.441] Logger-LOW attempting to log system state (cycle 1)
+[07:13:04.441] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.441] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:04.441] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:04.452] MotionPlanner-MED planning movement (cycle 1)
+[07:13:04.452] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:13:04.643] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:04.643] Logger-LOW released motor
+[07:13:04.644] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.644] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:04.644] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:04.665] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:04.665] SafetyMonitor-HIGH released motor
+[07:13:04.665] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.665] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:04.665] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:04.705] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:04.706] MotionPlanner-MED released motor
+[07:13:04.820] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:13:04.821] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.821] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:04.821] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:04.828] MotionPlanner-MED planning movement (cycle 2)
+[07:13:04.841] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:04.841] SafetyMonitor-HIGH released motor
+[07:13:04.861] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.861] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:04.861] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:04.894] Logger-LOW attempting to log system state (cycle 2)
+[07:13:04.906] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:04.912] MotionPlanner-MED released motor
+[07:13:04.912] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:04.913] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:04.913] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:05.045] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:13:05.055] MotionPlanner-MED planning movement (cycle 3)
+[07:13:05.116] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:05.116] Logger-LOW released motor
+[07:13:05.116] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.117] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:05.117] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:05.164] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:05.165] SafetyMonitor-HIGH released motor
+[07:13:05.177] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.178] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:05.178] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:05.219] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:05.219] MotionPlanner-MED released motor
+[07:13:05.318] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:13:05.319] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.319] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:05.319] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:05.347] MotionPlanner-MED planning movement (cycle 4)
+[07:13:05.349] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:05.349] SafetyMonitor-HIGH released motor
+[07:13:05.370] Logger-LOW attempting to log system state (cycle 3)
+[07:13:05.370] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.370] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:05.370] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:05.503] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:13:05.575] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:05.576] Logger-LOW released motor
+[07:13:05.576] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.576] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:05.576] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:05.621] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:05.621] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.622] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:05.622] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:05.622] MotionPlanner-MED released motor
+[07:13:05.643] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:05.643] SafetyMonitor-HIGH released motor
+[07:13:05.743] MotionPlanner-MED planning movement (cycle 5)
+[07:13:05.777] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.777] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:05.777] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:05.822] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:05.822] MotionPlanner-MED released motor
+[07:13:05.828] Logger-LOW attempting to log system state (cycle 4)
+[07:13:05.828] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:05.828] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:05.828] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:06.030] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:06.030] Logger-LOW released motor
+[07:13:06.284] Logger-LOW attempting to log system state (cycle 5)
+[07:13:06.284] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:06.284] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:06.284] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:06.484] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:06.484] Logger-LOW released motor
+[07:13:06.735] Logger-LOW attempting to log system state (cycle 1)
+[07:13:06.735] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:06.735] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:06.735] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:06.746] SafetyMonitor-HIGH checking emergency condition (cycle 1)
+[07:13:06.747] MotionPlanner-MED planning movement (cycle 1)
+[07:13:06.935] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:06.935] Logger-LOW released motor
+[07:13:06.936] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:06.936] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:06.936] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:06.956] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:06.956] SafetyMonitor-HIGH released motor
+[07:13:06.958] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:06.958] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:06.958] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:06.999] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:06.999] MotionPlanner-MED released motor
+[07:13:07.108] SafetyMonitor-HIGH checking emergency condition (cycle 2)
+[07:13:07.108] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.108] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:07.108] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:07.124] MotionPlanner-MED planning movement (cycle 2)
+[07:13:07.131] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:07.131] SafetyMonitor-HIGH released motor
+[07:13:07.154] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.154] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:07.154] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:07.190] Logger-LOW attempting to log system state (cycle 2)
+[07:13:07.196] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:07.197] MotionPlanner-MED released motor
+[07:13:07.197] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.197] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:07.197] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:07.284] SafetyMonitor-HIGH checking emergency condition (cycle 3)
+[07:13:07.321] MotionPlanner-MED planning movement (cycle 3)
+[07:13:07.397] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:07.398] Logger-LOW released motor
+[07:13:07.398] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.399] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:07.399] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:07.419] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:07.420] SafetyMonitor-HIGH released motor
+[07:13:07.420] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.420] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:07.420] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:07.465] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:07.465] MotionPlanner-MED released motor
+[07:13:07.577] SafetyMonitor-HIGH checking emergency condition (cycle 4)
+[07:13:07.577] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.577] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:07.577] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:07.588] MotionPlanner-MED planning movement (cycle 4)
+[07:13:07.597] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:07.597] SafetyMonitor-HIGH released motor
+[07:13:07.622] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.622] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:07.622] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:07.648] Logger-LOW attempting to log system state (cycle 3)
+[07:13:07.664] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:07.665] MotionPlanner-MED released motor
+[07:13:07.665] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.665] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:07.665] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:07.749] SafetyMonitor-HIGH checking emergency condition (cycle 5)
+[07:13:07.785] MotionPlanner-MED planning movement (cycle 5)
+[07:13:07.865] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:07.865] Logger-LOW released motor
+[07:13:07.865] SafetyMonitor-HIGH priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.865] SafetyMonitor-HIGH ACQUIRED motor — executing emergency stop
+[07:13:07.865] SafetyMonitor-HIGH operating motor [EmergencyStop] for 20 ms
+[07:13:07.887] SafetyMonitor-HIGH priority restored to 9 on releasing ArmMotor
+[07:13:07.887] SafetyMonitor-HIGH released motor
+[07:13:07.887] MotionPlanner-MED priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:07.887] MotionPlanner-MED ACQUIRED motor — sending movement command
+[07:13:07.887] MotionPlanner-MED operating motor [MoveArm] for 40 ms
+[07:13:07.927] MotionPlanner-MED priority restored to 7 on releasing ArmMotor
+[07:13:07.927] MotionPlanner-MED released motor
+[07:13:08.117] Logger-LOW attempting to log system state (cycle 4)
+[07:13:08.117] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:08.117] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:08.118] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:08.321] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:08.321] Logger-LOW released motor
+[07:13:08.575] Logger-LOW attempting to log system state (cycle 5)
+[07:13:08.575] Logger-LOW priority raised to ceiling 10 on acquiring ArmMotor
+[07:13:08.575] Logger-LOW ACQUIRED motor — logging (holding for 200 ms)
+[07:13:08.575] Logger-LOW operating motor [LogSystemState] for 200 ms
+[07:13:08.777] Logger-LOW priority restored to 2 on releasing ArmMotor
+[07:13:08.778] Logger-LOW released motor
+
+┌─────────────────────────────┬───────────────────────┐
+│   Protocol                    │ Avg SafetyMonitor     │
+│                               │ Wait Time (ms)        │
+├─────────────────────────--────┼───────────────────────┤
+│ No Protocol (Inversion)     │ 426                   │
+│ Priority Inheritance        │ 431                   │
+│ Priority Ceiling            │ 430                   │
+└────────────────────────────--─┴───────────────────────┘
+
+Interpretation:
+  Priority Inheritance reduced wait by ~-5 ms vs baseline.
+  Priority Ceiling    reduced wait by ~-4 ms vs baseline.
